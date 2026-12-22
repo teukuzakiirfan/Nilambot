@@ -1234,7 +1234,11 @@ Klasifikasi citra daun atau batang nilam Aceh ke kelas <strong style="color:#5ee
 
         st.markdown("**Probabilitas tiap kelas**")
         for name, p in zip(CLASS_NAMES, probs):
-            st.progress(float(p), text=f"{name}: {p * 100:.1f}%")
+            color = "#f07b6c" if "budok" in name else "#5ee2a5"
+            render_html(
+                f'<div style="font-size:13px;margin:8px 0 4px 0;">{name}: {p * 100:.1f}%</div>'
+                f'<div class="nb-bar-track"><div class="nb-bar-fill" style="width:{p * 100:.1f}%;background:{color};"></div></div>'
+            )
 
         tab1, tab2, tab3 = st.tabs(
             ["🔍 Diagnosis", "🛠️ Penanggulangan", "✅ Langkah yang disarankan"]
